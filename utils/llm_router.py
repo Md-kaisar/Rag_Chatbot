@@ -10,12 +10,11 @@ from openai import OpenAI
 # ── Available models ──────────────────────────────────────────────────────────
 AVAILABLE_MODELS = {
     
-    "Step 3.5 Flash (StepFun)":     "stepfun/step-3.5-flash",
-    "Nemotron Super 120B (Nvidia)": "nvidia/nemotron-3-super-120b-a12b",
-    "GLM 4.5 Air (Z-AI)":           "z-ai/glm-4.5-air",
-    "Nemotron Nano 12B (Nvidia)":   "nvidia/nemotron-nano-12b-v2-vl:free",
-    "GPT-OSS 120B (OpenAI)":        "openai/gpt-oss-120b:free",
-    "Gemma 4 31B (Google)":         "google/gemma-4-31b-it",
+    "GPT-OSS 120B (OpenAI)":          "openai/gpt-oss-120b:free",
+    "Nemotron 3 Super 120B (Nvidia)": "nvidia/nemotron-3-super-120b-a12b:free",
+    "Step 3.5 Flash (StepFun)":       "stepfun/step-3.5-flash",
+    "Nemotron Nano 12B (Nvidia)":     "nvidia/nemotron-nano-12b-v2-vl:free",
+    "Gemma 4 31B (Google)":           "google/gemma-4-31b-it"
 }
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"

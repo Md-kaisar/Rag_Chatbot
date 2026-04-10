@@ -21,11 +21,6 @@ from retrievers import (
 )
 from utils import AVAILABLE_MODELS, build_prompt, stream_response
 
-import os
-from dotenv import load_dotenv
-load_dotenv ()
-
-Openrouter_API_KEY = os.getenv("Openrouter_API_KEY")
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="RAG Chatbot",
@@ -118,7 +113,7 @@ div[data-testid="stMarkdownContainer"] p { color: #d1d5db; }
 def init_state():
     defaults = {
         "messages": [],
-        "api_key": Openrouter_API_KEY,
+        "api_key": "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",
         "selected_model": list(AVAILABLE_MODELS.keys())[0],
         "active_collection": None,
         "voice_enabled": False,
@@ -167,7 +162,7 @@ VOICE_INPUT_HTML = """
   <button id="voiceBtn" onclick="toggleVoice()"
     style="background:linear-gradient(135deg,#ef4444,#b91c1c);
            color:white;border:none;border-radius:50%;
-           width:52px;height:52px;font-size:22px;cursor:pointer;
+           width:42px;height:42px;font-size:15px;cursor:pointer;
            box-shadow:0 4px 15px rgba(239,68,68,0.4);
            transition:all .25s ease;flex-shrink:0;">🎤</button>
   <div>
@@ -261,10 +256,7 @@ with st.sidebar:
     st.markdown("## 🧠 RAG Chatbot")
     st.markdown("---")
 
-    st.markdown("### 🔑 API Key")
-    key_in = st.text_input("key", value=st.session_state.api_key,
-                            type="password", placeholder="sk-or-...",
-                            label_visibility="collapsed")
+    key_in = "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"
     if key_in:
         st.session_state.api_key = key_in
 
@@ -277,7 +269,8 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("### 📁 Upload Documents")
-    col_name_in = st.text_input("Collection name", placeholder="e.g. lecture-notes")
+    # col_name_in = st.text_input("Collection name", placeholder="e.g. lecture-notes")
+    col_name_in = "default_collection"
     uploaded = st.file_uploader(
         "files", type=[e.lstrip(".") for e in SUPPORTED_EXTENSIONS],
         accept_multiple_files=True, label_visibility="collapsed")
@@ -340,7 +333,6 @@ st.markdown("""
     Upload docs · Ask questions · Get answers with voice or text
   </p>
 </div>""", unsafe_allow_html=True)
-
 
 # ── Chat history ──────────────────────────────────────────────────────────────
 for msg in st.session_state.messages:
@@ -459,10 +451,11 @@ if not st.session_state.messages:
         Ready to answer your questions
       </div>
       <div style="font-size:13px;line-height:2;">
-        1. Paste your OpenRouter API key in the sidebar<br>
-        2. Upload documents (PDF, DOCX, PPTX, TXT, JSON, CSV)<br>
-        3. Click ⚡ Ingest to process them<br>
-        4. Type a question below — or click 🎤 to speak it
+        1. Upload documents (PDF, DOCX, PPTX, TXT, JSON, CSV)<br>
+        2. Click ⚡ Ingest to process them<br>
+        3. Select the LLm Model <br>
+        4. Type a question below — or click 🎤 to speak it <br>
+        5.Click on Send and get an answer with sources, read aloud if 🔊 is enabled <br>
       </div>
     </div>
     """, unsafe_allow_html=True)
