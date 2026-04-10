@@ -113,7 +113,7 @@ div[data-testid="stMarkdownContainer"] p { color: #d1d5db; }
 def init_state():
     defaults = {
         "messages": [],
-        "api_key": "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",
+        "api_key": "",
         "selected_model": list(AVAILABLE_MODELS.keys())[0],
         "active_collection": None,
         "voice_enabled": False,
@@ -252,13 +252,12 @@ function resetBtn() {
 
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
+# ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("## 🧠 RAG Chatbot")
     st.markdown("---")
 
-    key_in = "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"
-    if key_in:
-        st.session_state.api_key = key_in
+    st.session_state.api_key = st.secrets.get("openrouter_key", "")
 
     st.markdown("### 🤖 LLM Model")
     st.session_state.selected_model = st.selectbox(
