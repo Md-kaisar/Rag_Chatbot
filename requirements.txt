@@ -1,0 +1,15 @@
+streamlit
+openai
+chromadb
+langchain-core
+langchain-text-splitters
+langchain-community
+langchain-huggingface
+sentence-transformers
+pypdf
+python-docx
+python-pptx
+pandas
+streamlit-webrtc
+pydub
+tiktoken
